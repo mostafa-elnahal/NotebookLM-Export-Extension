@@ -1,0 +1,19 @@
+{
+  "name": "notebooklm-to-pdf",
+  "version": "1.0.0",
+  "description": "Chrome/Firefox Extension to export NotebookLM messages to PDF/Markdown",
+  "private": true,
+  "scripts": {
+    "build": "echo 'No build step required'"
+  },
+  "keywords": [
+    "notebooklm",
+    "pdf",
+    "export",
+    "markdown",
+    "chrome-extension",
+    "firefox-extension"
+  ],
+  "author": "",
+  "license": "MIT"
+}

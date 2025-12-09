@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>NotebookLM PDF Export</title>
+    <link rel="stylesheet" href="lib/tailwind.min.css">
+    <script src="lib/html2pdf.bundle.min.js"></script>
+    <style>
+        body {
+            min-width: 400px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        .message {
+            background-color: #f9fafb;
+        }
+        
+        .message.user {
+            background-color: #f0f9ff;
+        }
+        
+        .message.assistant {
+            background-color: #f0fdf4;
+        }
+        
+        .message-content code {
+            background-color: #f1f5f9;
+            padding: 0.1em 0.3em;
+            border-radius: 0.2em;
+            font-family: monospace;
+        }
+        
+        /* Loading spinner */
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="p-4">
+    <div class="mb-4">
+        <div class="flex items-center gap-3 mb-3">
+            <img src="../public/icon48.png" alt="NotebookLM PDF Export" class="w-8 h-8">
+            <h1 class="text-xl font-bold">NotebookLM Export</h1>
+        </div>
+        
+        <div class="flex gap-2 mb-2">
+            <button id="select-all" class="text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded">Select All</button>
+            <button id="deselect-all" class="text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded">Deselect All</button>
+        </div>
+
+        <div class="flex gap-2">
+            <button id="export-pdf" 
+                    class="flex-1 bg-blue-500 text-white px-4 py-2 rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-blue-600 transition-colors"
+                    disabled>
+                Export PDF
+            </button>
+            <button id="export-markdown" 
+                    class="flex-1 bg-gray-700 text-white px-4 py-2 rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-800 transition-colors"
+                    disabled>
+                Export MD
+            </button>
+        </div>
+    </div>
+
+    <div id="error-message" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4"></div>
+
+    <div class="relative">
+        <div id="loading-spinner" class="hidden absolute inset-0 bg-white bg-opacity-75 flex items-center justify-center z-10">
+            <div class="spinner"></div>
+        </div>
+        
+        <div id="message-container" class="space-y-4">
+            <!-- Messages will be inserted here -->
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
